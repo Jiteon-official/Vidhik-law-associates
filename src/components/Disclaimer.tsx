@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
 import { siteConfig } from '@/config/site'; // Naye config ko import kar liya
 
 export default function Disclaimer() {
@@ -50,6 +51,24 @@ export default function Disclaimer() {
             transition={{ duration: 0.3, ease: 'easeOut' }}
             className="bg-background text-foreground max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 md:p-10 border-t-4 border-secondary"
           >
+            <div className="flex items-center justify-center gap-3 mb-6">
+              <Image
+                src="/images/logo-Icon.png"
+                alt=""
+                width={56}
+                height={56}
+                className="h-12 w-12 object-contain"
+                priority
+              />
+              <Image
+                src="/images/logo-text-vidik.png"
+                alt={siteConfig.name}
+                width={240}
+                height={56}
+                className="h-10 w-auto max-w-[min(60vw,240px)] object-contain"
+                priority
+              />
+            </div>
             <h2 className="font-serif text-2xl md:text-3xl text-primary font-semibold mb-4 border-b border-secondary/20 pb-4">
               Bar Council of India Disclaimer
             </h2>

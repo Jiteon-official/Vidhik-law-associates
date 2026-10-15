@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+:root {
+  /* 👑 Ultra-Premium Legal Color Palette */
+  
+  /* Deep Oxford Slate (True Premium Navy) - Trust, Authority & Modernity */
+  --color-primary: #0F172A; 
+  
+  /* Champagne Gold - Luxury, Excellence & Prestige (Not too yellow) */
+  --color-secondary: #C5A880; 
+  
+  /* Pearl Off-White - Breathable, Clean, no harsh glare on eyes */
+  --color-background: #FAFAFA; 
+  
+  /* Soft Charcoal - Perfect contrast for readable text */
+  --color-foreground: #2C3338; 
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  /* Make sure Next.js font variables are used properly */
+  font-family: var(--font-inter), sans-serif; 
+}

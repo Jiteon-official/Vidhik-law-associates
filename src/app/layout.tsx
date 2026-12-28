@@ -26,6 +26,7 @@ const playfair = Playfair_Display({
 
 // 2. Dynamic SEO Metadata from site.ts
 export const metadata: Metadata = {
+  metadataBase: new URL('https://vidhiklaw.jiteon.in'),
   title: {
     default: `${siteConfig.shortName} | ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.shortName}`,
@@ -34,12 +35,26 @@ export const metadata: Metadata = {
   keywords: ["Vidhik Law Associates", "legal consultation", "legal services"],
   authors: [{ name: siteConfig.name }],
   openGraph: {
-    title: `${siteConfig.shortName} | ${siteConfig.tagline}`,
+    title: 'Vidhik Law Associates | Legal Services & Representation',
     description: siteConfig.description,
-    url: '/', 
+    url: 'https://vidhiklaw.jiteon.in/',
     siteName: siteConfig.name,
     locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Vidhik Law Associates homepage',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Vidhik Law Associates | Legal Services & Representation',
+    description: siteConfig.description,
+    images: ['/og-image.jpg'],
   },
 };
 

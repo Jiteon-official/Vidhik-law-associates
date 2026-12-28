@@ -5,46 +5,60 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, ArrowRight, BookOpen } from 'lucide-react';
 
-// Premium Dummy Articles Data
-const insightsData = [
+// Articles shown in the Knowledge Hub
+type InsightArticle = {
+  id: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  date: string;
+  readTime: string;
+  image: string;
+  imageAlt?: string;
+  featured: boolean;
+};
+
+const insightsData: InsightArticle[] = [
   {
     id: 'bns-laws-2024',
     title: 'Understanding the New BNS (Bharatiya Nyaya Sanhita): Key Changes',
-    excerpt: 'An in-depth analysis of how the new criminal laws replace the IPC and what it means for ongoing trials and future litigation in Delhi Courts.',
+    excerpt: 'A guide to the Bharatiya Nyaya Sanhita, 2023, including its key provisions, how it differs from the IPC, and what the transition means.',
     category: 'Criminal Defense',
-    date: 'June 10, 2026',
-    readTime: '6 min read',
-    image: '/images/insights/insight-2.jpg', // Aapki image ka path
+    date: 'In force since July 1, 2024',
+    readTime: '7 min read',
+    image: '/images/insights/bns-article.webp',
     featured: true,
   },
   {
-    id: 'womens-property-rights',
-    title: 'Women’s Rights in Ancestral Property: Supreme Court Perspectives',
-    excerpt: 'Clarifying the legal standing of daughters as coparceners in ancestral property and how to claim your rightful share legally.',
+    id: 'women-rights-ancestral-property-supreme-court',
+    title: "Women's Rights in Ancestral Property: Supreme Court Judgment",
+    excerpt: "Understand women's rights in ancestral property under Hindu law, the 2005 amendment and the Supreme Court's landmark Vineeta Sharma judgment.",
     category: 'Civil & Property',
     date: 'May 28, 2026',
-    readTime: '5 min read',
-    image: '/images/insights/insight-1.jpg',
+    readTime: '7 min read',
+    image: '/images/insights/women-property-rights.webp',
     featured: false,
   },
   {
-    id: 'mutual-divorce-timeline',
-    title: 'Navigating Mutual Consent Divorce: Timelines & Strategies',
-    excerpt: 'A comprehensive guide to out-of-court settlements, cooling-off periods, and securing a peaceful separation without dragging the case.',
+    id: 'mutual-consent-divorce-timelines-strategies',
+    title: 'Mutual Consent Divorce in India: Process, Timelines & Strategies',
+    excerpt: 'Understand mutual consent divorce in India, including Section 13B, legal procedures, timelines, cooling-off period waiver and important Supreme Court judgments.',
     category: 'Family Law',
     date: 'May 15, 2026',
-    readTime: '4 min read',
-    image: '/images/insights/insight-3.jpg',
+    readTime: '8 min read',
+    image: '/images/insights/mutual-consent-divorce.webp',
+    imageAlt: 'Mutual Consent Divorce in India – Legal Process and Timelines',
     featured: false,
   },
   {
-    id: 'cheque-bounce-138',
-    title: 'Cheque Bounce (138 NI Act): How to Recover Your Dues Faster',
-    excerpt: 'Step-by-step legal recourse when a cheque bounces, from sending the mandatory legal notice to filing a complaint before the Magistrate.',
-    category: 'Corporate & Tribunals',
+    id: 'cheque-bounce-section-138-ni-act-recover-dues',
+    title: 'Cheque Bounce Under Section 138 NI Act: How to Recover Your Money',
+    excerpt: 'Learn how to recover money after a cheque bounce under Section 138 NI Act. Understand legal notice deadlines, 15-day payment period and court procedure.',
+    category: 'Banking & Financial Law',
     date: 'April 30, 2026',
-    readTime: '7 min read',
-    image: '/images/insights/insight-4.jpg',
+    readTime: '9 min read',
+    image: '/images/insights/cheque-bounce-section-138.webp',
+    imageAlt: 'Cheque Bounce Under Section 138 NI Act',
     featured: false,
   }
 ];
@@ -85,7 +99,8 @@ export default function InsightsPage() {
                   alt={featuredArticle.title}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  priority
+                  sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 640px"
+                  preload
                 />
                 {/* Dark gradient overlay at the bottom for premium look */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
@@ -134,9 +149,10 @@ export default function InsightsPage() {
                 <div className="relative aspect-[16/9] overflow-hidden bg-primary/5">
                   <Image 
                     src={article.image} 
-                    alt={article.title}
+                    alt={article.imageAlt ?? article.title}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                   />
                   {/* Subtle Gold line on hover */}
                   <div className="absolute bottom-0 left-0 w-0 h-1 bg-secondary transition-all duration-500 group-hover:w-full z-10" />

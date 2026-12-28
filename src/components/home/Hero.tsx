@@ -1,9 +1,9 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Scale, ArrowRight } from 'lucide-react';
+import OptimizedImage from '@/components/OptimizedImage';
 
 export default function Hero() {
   // Custom easing for buttery smooth Apple-like animations (TypeScript Error Fixed)
@@ -98,11 +98,13 @@ export default function Hero() {
             transition={{ duration: 1.5, delay: 0.4, ease: customEase }}
             className="relative w-full aspect-[4/5] lg:aspect-[3/4] z-10"
           >
-            <Image 
+            <OptimizedImage
               src="/images/advocates/Rupma.png"
               alt="Rupma at her law office" 
               fill
-              priority
+              preload
+              sizes="(max-width: 1023px) 100vw, 42vw"
+              fallback="advocate"
               className="object-cover shadow-2xl"
             />
             {/* Dark gradient for blending */}

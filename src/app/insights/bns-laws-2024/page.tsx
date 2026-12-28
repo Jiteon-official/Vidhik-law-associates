@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, Calendar, Clock } from 'lucide-react';
+import OptimizedImage from '@/components/OptimizedImage';
 
 const title = 'Understanding the New BNS (Bharatiya Nyaya Sanhita): Key Changes';
 const description =
@@ -54,12 +54,13 @@ export default function BnsArticlePage() {
           </div>
         </header>
 
-        <Image
+        <OptimizedImage
           src="/images/insights/bns-article.webp"
           alt="Understanding the New BNS (Bharatiya Nyaya Sanhita)"
           width={1200}
           height={675}
           sizes="(max-width: 896px) 100vw, 896px"
+          fallback="article"
           preload
           className="mb-12 h-auto w-full"
         />

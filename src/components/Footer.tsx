@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { siteConfig } from '@/config/site';
+import OptimizedImage from '@/components/OptimizedImage';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -15,10 +15,10 @@ export default function Footer() {
         <div className="md:col-span-5 lg:col-span-4">
           <div className="mb-6 inline-flex items-center gap-3 rounded-sm bg-white px-4 py-3">
             <div className="relative h-12 w-12 shrink-0">
-              <Image src="/images/logo-Icon.png" alt="" fill className="object-contain" />
+              <OptimizedImage src="/images/logo-Icon.png" alt="" fill sizes="48px" fallback="general" className="object-contain" />
             </div>
             <div className="relative h-10 w-[190px]">
-              <Image src="/images/logo-text-vidik.png" alt="Vidhik Law Associates" fill className="object-contain object-left" />
+              <OptimizedImage src="/images/logo-text-vidik.png" alt="Vidhik Law Associates" fill sizes="190px" fallback="general" className="object-contain object-left" />
             </div>
           </div>
           <div className="text-[10px] tracking-[0.2em] uppercase text-background/40 mb-6 font-semibold">
@@ -28,14 +28,14 @@ export default function Footer() {
             {siteConfig.description}
           </p>
           <div className="flex flex-col gap-3">
-            {/* Dynamic Phone Numbers */}
-            {siteConfig.phones.map((phone, index) => (
+            {siteConfig.phones.map((phone) => (
               <a 
-                key={index}
-                href={`tel:${phone.replace(/\s/g, '')}`} 
+                key={phone}
+                href={`tel:${phone.replace(/[\s()-]/g, '')}`}
+                aria-label={`Call ${siteConfig.name}`}
                 className="text-[14px] text-background/80 hover:text-secondary transition-colors duration-300 w-fit"
               >
-                {phone}
+                Call us
               </a>
             ))}
             

@@ -126,10 +126,10 @@
 // }
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import OptimizedImage from '@/components/OptimizedImage';
 
 const practices = [
   {
@@ -258,10 +258,13 @@ export default function PracticeAreas() {
               >
                 {/* IMAGE WRAPPER */}
                 <div className="relative w-full aspect-[16/9] md:aspect-[3/2] overflow-hidden bg-primary">
-                  <Image 
+                  <OptimizedImage
                     src={practice.img} 
                     alt={practice.title}
                     fill
+                    sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 600px"
+                    fallback="article"
+                    previewWhileLoading
                     className="object-cover filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-in-out opacity-90 group-hover:opacity-100"
                   />
                   

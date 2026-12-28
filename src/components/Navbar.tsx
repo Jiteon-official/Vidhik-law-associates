@@ -1,13 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown, ArrowRight, Phone, MessageCircle, Download } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import { useSiteLanguage } from '@/i18n/LanguageProvider';
+import OptimizedImage from '@/components/OptimizedImage';
 
 
 const links = [
@@ -71,22 +71,24 @@ export default function Navbar() {
         {/* ── ELITE BRANDING WITH LOGO ── */}
         <Link href="/" className="flex shrink-0 items-center gap-1.5 sm:gap-3 md:gap-4 group no-underline z-[101]">
           <div className="relative h-8 w-8 flex-shrink-0 transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12 md:h-14 md:w-14">
-            <Image
+            <OptimizedImage
               src="/images/logo-Icon.png"
               alt="Vidhik Law Associates emblem"
               fill
+              sizes="(max-width: 639px) 32px, (max-width: 767px) 48px, 56px"
+              fallback="general"
               className="object-contain"
-              priority
             />
           </div>
 
           <div className="relative h-6 w-[82px] flex-shrink-0 sm:h-8 sm:w-[150px] md:h-10 md:w-[220px]">
-            <Image
+            <OptimizedImage
               src="/images/logo-text-vidik.png"
               alt="Vidhik Law Associates"
               fill
+              sizes="(max-width: 639px) 82px, (max-width: 767px) 150px, 220px"
+              fallback="general"
               className="object-contain object-left"
-              priority
             />
           </div>
         </Link>

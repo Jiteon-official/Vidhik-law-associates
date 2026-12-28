@@ -1,9 +1,9 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, ArrowRight, BookOpen } from 'lucide-react';
+import OptimizedImage from '@/components/OptimizedImage';
 
 // Articles shown in the Knowledge Hub
 type InsightArticle = {
@@ -93,11 +93,12 @@ export default function InsightsPage() {
           >
             <div className="grid md:grid-cols-2 h-full">
               {/* 📸 FEATURED IMAGE SECTION */}
-              <div className="relative aspect-[4/3] md:aspect-auto overflow-hidden bg-primary/5">
-                <Image 
+              <div className="relative aspect-[16/9] self-center overflow-hidden bg-primary/5">
+                <OptimizedImage
                   src={featuredArticle.image} 
                   alt={featuredArticle.title}
                   fill
+                  fallback="article"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 640px"
                   preload
@@ -147,10 +148,11 @@ export default function InsightsPage() {
               >
                 {/* 📸 REGULAR ARTICLE IMAGE SECTION */}
                 <div className="relative aspect-[16/9] overflow-hidden bg-primary/5">
-                  <Image 
+                  <OptimizedImage
                     src={article.image} 
                     alt={article.imageAlt ?? article.title}
                     fill
+                    fallback="article"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                   />

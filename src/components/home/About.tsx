@@ -1,9 +1,10 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, Download } from 'lucide-react';
+import { siteConfig } from '@/config/site';
+import OptimizedImage from '@/components/OptimizedImage';
 
 export default function About() {
   return (
@@ -20,10 +21,12 @@ export default function About() {
         >
           {/* Main Portrait Frame */}
           <div className="relative w-full aspect-[4/5] bg-white rounded-t-full overflow-hidden border-4 border-background shadow-2xl">
-            <Image 
+            <OptimizedImage
               src="/images/Vidhik%20Law%20Associates%20Logo.png"
               alt="Vidhik Law Associates logo" 
               fill
+              sizes="(max-width: 1023px) 100vw, 42vw"
+              fallback="general"
               className="object-contain p-6 transition-transform duration-500 hover:scale-[1.02]"
             />
           </div>
@@ -41,7 +44,9 @@ export default function About() {
               <div>
                 <p className="text-[10px] uppercase tracking-widest font-bold text-primary mb-1">Contact</p>
                 <p className="text-sm font-medium text-foreground leading-snug">
-                  Call 8210163975<br />WhatsApp 9570394282
+                  <a href={`tel:${siteConfig.phones[0].replace(/[\s()-]/g, '')}`} className="hover:text-secondary">Call now</a>
+                  <br />
+                  <a href={siteConfig.links.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-secondary">WhatsApp</a>
                 </p>
               </div>
             </div>

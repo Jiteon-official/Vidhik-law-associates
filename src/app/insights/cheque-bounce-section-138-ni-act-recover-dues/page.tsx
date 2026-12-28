@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, Calendar, Clock } from 'lucide-react';
+import OptimizedImage from '@/components/OptimizedImage';
 
 const title = 'Cheque Bounce Under Section 138 NI Act: How to Recover Your Money';
 const description =
@@ -76,12 +76,13 @@ export default function ChequeBounceArticlePage() {
           </div>
         </header>
 
-        <Image
+        <OptimizedImage
           src="/images/insights/cheque-bounce-section-138.webp"
           alt={imageAlt}
           width={1200}
           height={800}
           sizes="(max-width: 896px) 100vw, 896px"
+          fallback="article"
           preload
           className="mb-12 h-auto w-full"
         />

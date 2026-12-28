@@ -1,9 +1,9 @@
 'use client';
 
 import { Phone, MessageCircle } from 'lucide-react';
-import Image from 'next/image';
 import { siteConfig } from '@/config/site';
 import { practiceAreas } from '@/data/legal-intake/registry';
+import OptimizedImage from '@/components/OptimizedImage';
 
 export default function ContactPage() {
   return (
@@ -20,11 +20,12 @@ export default function ContactPage() {
               Schedule Your <em className="italic text-secondary font-medium">Consultation</em>
             </h1>
           </div>
-          <Image
+          <OptimizedImage
             src="/images/logo-text-vidik.png"
             alt="Vidhik Law Associates"
             width={160}
             height={48}
+            fallback="general"
             className="h-10 w-auto object-contain"
           />
         </div>
@@ -43,13 +44,13 @@ export default function ContactPage() {
                 <div className="flex items-center gap-2 text-primary font-bold uppercase text-xs tracking-widest">
                   <Phone size={16} className="text-secondary" /> Call Us
                 </div>
-                  <a className="text-foreground/80 hover:text-secondary" href={`tel:${siteConfig.phones[0]}`}>{siteConfig.phones[0]}</a>
+                  <a className="text-foreground/80 hover:text-secondary" href={`tel:${siteConfig.phones[0].replace(/[\s()-]/g, '')}`}>Call now</a>
               </div>
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-primary font-bold uppercase text-xs tracking-widest">
                   <MessageCircle size={16} className="text-secondary" /> WhatsApp
                 </div>
-                <a className="text-foreground/80 hover:text-secondary" href={siteConfig.links.whatsapp} target="_blank" rel="noreferrer">9570394282</a>
+                <a className="text-foreground/80 hover:text-secondary" href={siteConfig.links.whatsapp} target="_blank" rel="noreferrer">Message us on WhatsApp</a>
               </div>
             </div>
 

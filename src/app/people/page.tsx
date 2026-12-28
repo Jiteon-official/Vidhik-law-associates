@@ -1,10 +1,10 @@
 ﻿'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Mail, Phone, Scale, GraduationCap } from 'lucide-react';
 import { siteConfig } from '@/config/site';
+import OptimizedImage from '@/components/OptimizedImage';
 
 type TeamMember = {
   id: string;
@@ -80,12 +80,14 @@ export default function PeoplePage() {
           <div className="absolute top-0 right-0 w-64 h-64 bg-secondary/5 rounded-bl-full pointer-events-none" />
           <div className="grid md:grid-cols-12 gap-10 md:gap-16 items-center relative z-10">
             <div className="md:col-span-5 relative aspect-[3/4] group">
-              <Image
+              <OptimizedImage
                 src="/images/advocates/Rupma.png"
                 alt="Adv. Rumpa Dhibar"
                 fill
+                sizes="(max-width: 767px) 100vw, 42vw"
+                fallback="advocate"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
-                priority
+                preload
               />
               <div className="absolute inset-0 ring-1 ring-inset ring-black/10 pointer-events-none" />
               <div className="absolute -bottom-4 -left-4 w-24 h-24 border-b-4 border-l-4 border-secondary transition-all duration-300 group-hover:-bottom-6 group-hover:-left-6" />
@@ -137,11 +139,12 @@ export default function PeoplePage() {
               >
                 <div className="relative aspect-square mb-6 bg-primary/5 overflow-hidden">
                   {member.image ? (
-                    <Image
+                    <OptimizedImage
                       src={member.image}
                       alt={member.name}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
+                      fallback="advocate"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   ) : (

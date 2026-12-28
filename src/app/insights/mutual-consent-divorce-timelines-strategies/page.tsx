@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, Calendar, Clock } from 'lucide-react';
+import OptimizedImage from '@/components/OptimizedImage';
 
 const title = 'Mutual Consent Divorce in India: Process, Timelines & Strategies';
 const description =
@@ -75,12 +75,13 @@ export default function MutualConsentDivorceArticlePage() {
           </div>
         </header>
 
-        <Image
+        <OptimizedImage
           src="/images/insights/mutual-consent-divorce.webp"
           alt="Mutual Consent Divorce in India – Legal Process and Timelines"
           width={1200}
           height={675}
           sizes="(max-width: 896px) 100vw, 896px"
+          fallback="article"
           preload
           className="mb-12 h-auto w-full"
         />

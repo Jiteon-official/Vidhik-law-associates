@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Scale, Shield, Landmark, Gavel, Building, 
@@ -11,6 +10,7 @@ import {
 import { siteConfig } from '@/config/site';
 import Link from 'next/link';
 import { useSiteLanguage } from '@/i18n/LanguageProvider';
+import OptimizedImage from '@/components/OptimizedImage';
 
 // Same Data Structure
 const practiceData = [
@@ -322,7 +322,7 @@ export default function PracticeAreasPage() {
                   className="group bg-white border border-primary/10 rounded-sm shadow-sm hover:shadow-xl hover:border-secondary/50 transition-all duration-300 text-left flex flex-col items-start h-full overflow-hidden"
                 >
                   <div className="relative w-full aspect-[16/9] overflow-hidden bg-primary">
-                    <Image src={practice.image} alt={practice.title[lang]} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <OptimizedImage src={practice.image} alt={practice.title[lang]} fill sizes="(max-width: 768px) 100vw, 33vw" fallback="article" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                   </div>
                   <div className="p-8 flex flex-col items-start flex-grow">
                     <div className="w-14 h-14 bg-primary/5 group-hover:bg-primary group-hover:scale-110 transition-all duration-300 flex items-center justify-center rounded-sm mb-6">
@@ -353,7 +353,7 @@ export default function PracticeAreasPage() {
               className="bg-white p-6 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.03)] border border-primary/5 rounded-sm"
             >
               <div className="relative -mx-6 -mt-6 md:-mx-12 md:-mt-12 mb-8 aspect-[16/7] min-h-48 overflow-hidden bg-primary">
-                <Image src={activeContent.image} alt={activeContent.title[lang]} fill sizes="100vw" className="object-cover" priority />
+                <OptimizedImage src={activeContent.image} alt={activeContent.title[lang]} fill sizes="100vw" fallback="article" className="object-cover" preload />
               </div>
               
               {/* Back Button */}

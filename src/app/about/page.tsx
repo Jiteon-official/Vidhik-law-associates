@@ -1,7 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import { Award, Target, HeartHandshake, Download } from 'lucide-react';
+import OptimizedImage from '@/components/OptimizedImage';
 
 export default function AboutPage() {
   return (
@@ -31,12 +31,13 @@ export default function AboutPage() {
           
           {/* 📸 IMAGE SECTION (Fixed & Optimized) */}
         <div className="relative aspect-[4/5] bg-white shadow-lg group">
-            <Image 
+            <OptimizedImage
               src="/images/Vidhik%20Law%20Associates%20Logo.png"
               alt="Vidhik Law Associates logo"
               fill
+              sizes="(max-width: 767px) 100vw, 50vw"
+              fallback="general"
               className="object-contain transition-transform duration-700 group-hover:scale-[1.02]"
-              priority
             />
             {/* Premium Gold Frame Overlay */}
             <div className="absolute inset-3 border border-secondary/50 z-10 pointer-events-none transition-all duration-700 group-hover:inset-4 group-hover:border-secondary" />

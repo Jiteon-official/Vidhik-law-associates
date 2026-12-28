@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, Calendar, Clock } from 'lucide-react';
+import OptimizedImage from '@/components/OptimizedImage';
 
 const title = "Women's Rights in Ancestral Property: Supreme Court Judgment";
 const description =
@@ -74,12 +74,13 @@ export default function WomenPropertyRightsArticlePage() {
           </div>
         </header>
 
-        <Image
+        <OptimizedImage
           src="/images/insights/women-property-rights.webp"
           alt="Women's Rights in Ancestral Property"
           width={1200}
           height={675}
           sizes="(max-width: 896px) 100vw, 896px"
+          fallback="article"
           preload
           className="mb-12 h-auto w-full"
         />
